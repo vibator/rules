@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/browser/index.ts",
+    "src/markdown/index.ts",
+    "src/text/index.ts",
+    "src/tsdoc/index.ts",
+    ".vibator/*.ts"
+  ],
+  "project": ["src/**/*.ts", ".vibator/**/*.ts"]
+}

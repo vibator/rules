@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/vibator/schema.json",
+  "plugins": [
+    "./dist/browser/index.js",
+    "./dist/markdown/index.js",
+    "./dist/text/index.js",
+    "./dist/tsdoc/index.js"
+  ],
+  "rules": {
+    "pages-accessible": "off",
+    "tsdoc-coverage": {
+      "options": {
+        "files": ["src/**/*.ts", ".vibator/**/*.ts", "!**/*.test.ts"],
+        "maxCommentLines": 2
+      }
+    }
+  }
+}

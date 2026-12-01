@@ -1,0 +1,124 @@
+{
+  "name": "@vibator/rules",
+  "version": "0.0.0",
+  "description": "Shared rules for vibator: Markdown format and accessibility, accessible built pages, TSDoc coverage, and plain-text checks.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Josep Boix Requesens",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vibator/rules.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vibator/rules/issues"
+  },
+  "homepage": "https://github.com/vibator/rules#readme",
+  "keywords": [
+    "vibator",
+    "vibator-plugin",
+    "rules",
+    "markdown",
+    "remark",
+    "accessibility",
+    "axe",
+    "wcag",
+    "tsdoc",
+    "coding-agents"
+  ],
+  "exports": {
+    "./browser": "./dist/browser/index.js",
+    "./markdown": "./dist/markdown/index.js",
+    "./text": "./dist/text/index.js",
+    "./tsdoc": "./dist/tsdoc/index.js",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "browser": [
+        "./dist/browser/index.d.ts"
+      ],
+      "markdown": [
+        "./dist/markdown/index.d.ts"
+      ],
+      "text": [
+        "./dist/text/index.d.ts"
+      ],
+      "tsdoc": [
+        "./dist/tsdoc/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=24",
+    "bun": ">=1.4.2"
+  },
+  "scripts": {
+    "arch": "depcruise src --config .dependency-cruiser.cjs",
+    "build": "tsc -p tsconfig.build.json",
+    "docs:check": "remark . --quiet --frail",
+    "docs:format": "remark . --quiet --output",
+    "format": "biome format --write",
+    "knip": "knip",
+    "lint": "biome check",
+    "package": "publint && attw --pack . --format table-flipped --no-emoji",
+    "prepack": "npm run build",
+    "prepare": "husky",
+    "self": "vibator",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "npm run lint && npm run docs:check && npm run arch && npm run knip && npm run typecheck && npm run build && npm run package && npm run self && npm run test"
+  },
+  "dependencies": {
+    "ignore": "^7.0.17",
+    "remark": "^15.0.1",
+    "unified": "^11.0.5",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0",
+    "typescript": ">=5.4 <7",
+    "vibator": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "axe-core": {
+      "optional": true
+    },
+    "playwright": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "^2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "dependency-cruiser": "^18.9.0",
+    "husky": "^9.1.7",
+    "knip": "^6.49.0",
+    "playwright": "^1.65.1",
+    "publint": "^0.3.25",
+    "remark-cli": "^12.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-validate-links": "^13.1.0",
+    "typescript": "^6.0.3",
+    "vibator": "^3.0.0",
+    "vitest": "^5.1.2"
+  }
+}
