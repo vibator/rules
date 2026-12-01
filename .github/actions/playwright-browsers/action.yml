@@ -1,0 +1,44 @@
+name: Playwright Chromium
+description: >-
+  Restore Playwright's Chromium from the Actions cache, or download it on a
+  miss. Keyed on the installed Playwright version and the runner's image and
+  architecture, so a bump of any of them refreshes it. Run it after the
+  dependencies are installed.
+inputs:
+  exec:
+    description: The command that runs the Playwright CLI, `npx` or `bunx`.
+    default: npx
+runs:
+  using: composite
+  steps:
+    - name: Playwright version and runner image
+      id: playwright
+      shell: bash
+      run: |
+        echo "version=$(jq -r .version node_modules/playwright/package.json)" >> "$GITHUB_OUTPUT"
+        echo "os=${ImageOS}" >> "$GITHUB_OUTPUT"
+    # Playwright downloads a build of the browser for the runner's Ubuntu
+    # release, linked against its libraries. The release is in the key, so a
+    # new image does not restore the build of the one before.
+    - name: Cache Chromium
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-chromium-${{ steps.playwright.outputs.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+    - name: Download Chromium and system deps
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        PLAYWRIGHT_EXEC: ${{ inputs.exec }}
+      run: |
+        "$PLAYWRIGHT_EXEC" playwright install --with-deps chromium
+    # The runner image is fresh each run, so the shared libraries still need
+    # installing when the browser came from the cache.
+    - name: Install system deps only
+      if: steps.cache.outputs.cache-hit == 'true'
+      shell: bash
+      env:
+        PLAYWRIGHT_EXEC: ${{ inputs.exec }}
+      run: |
+        "$PLAYWRIGHT_EXEC" playwright install-deps chromium

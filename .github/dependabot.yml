@@ -1,8 +1,11 @@
 version: 2
 updates:
   # --- GitHub Actions ---
+  # The workflows, and the composite action they share.
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/playwright-browsers"
     schedule:
       interval: "weekly"
     groups:

@@ -64,8 +64,7 @@ jobs:
           npm run package
 
       - name: Install Chromium (the browser domain's tests launch it)
-        run: |
-          npx playwright install --with-deps chromium
+        uses: ./.github/actions/playwright-browsers
 
       - name: Run unit tests
         run: |
@@ -108,8 +107,9 @@ jobs:
           bun --bun run build
 
       - name: Install Chromium (the browser domain's tests launch it)
-        run: |
-          bunx playwright install --with-deps chromium
+        uses: ./.github/actions/playwright-browsers
+        with:
+          exec: bunx
 
       - name: Run unit tests on Bun (coverage stays on the Node job)
         run: |
