@@ -1,6 +1,6 @@
 {
   "name": "@vibator/rules",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared rules for vibator: Markdown format and accessibility, accessible built pages, TSDoc coverage, and plain-text checks.",
   "type": "module",
   "license": "MIT",
