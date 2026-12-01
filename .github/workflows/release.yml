@@ -41,6 +41,9 @@ jobs:
           HUSKY: "0"
         run: npm ci
 
+      - name: Install Chromium (the browser domain's tests launch it)
+        run: npx playwright install --with-deps chromium
+
       - name: Verify the gates one last time
         run: npm run verify
 
